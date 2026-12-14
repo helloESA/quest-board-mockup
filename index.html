@@ -83,11 +83,62 @@ body.in .only-out{display:none!important}
 .salam{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;
   background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-size:13.5px}
 .salam .who b{color:var(--amber)}
+
+/* model tanpa tab: halaman penuh + menu layar penuh */
+.topbar{position:sticky;top:57px;z-index:25;display:flex;justify-content:space-between;align-items:center;
+  padding:10px 16px;background:rgba(4,7,13,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .mini{font-family:Fraunces,serif;font-size:19px;font-weight:650}
+.topbar .mini em{color:var(--cyan)}
+.menubtn{border:1px solid var(--line);background:var(--panel);color:var(--star);border-radius:999px;
+  padding:9px 16px;min-height:42px;font:700 13px "Instrument Sans",sans-serif;cursor:pointer}
+.menu{position:fixed;inset:0;z-index:40;display:none;padding:70px 26px;
+  background:radial-gradient(110% 80% at 85% -10%,#13294d 0%,#05080f 60%)}
+.menu.open{display:block}
+.menu .x{position:absolute;top:18px;right:18px}
+.menu a{display:block;color:var(--star);text-decoration:none;font-family:Fraunces,serif;
+  font-size:clamp(30px,7vw,44px);font-weight:600;padding:9px 0;border-bottom:1px solid var(--line)}
+.menu a small{display:block;font-family:"Instrument Sans",sans-serif;font-size:13px;color:var(--nebula);margin-top:2px}
+.menu a:hover{color:var(--cyan)}
+.page{display:none}
+.page.act{display:block}
+.back{display:inline-block;margin:18px 0 0;color:var(--cyan);font-weight:700;font-size:13.5px;
+  background:none;border:0;cursor:pointer;padding:8px 0;min-height:40px}
+.pagehead{font-family:Fraunces,serif;font-size:clamp(34px,8vw,54px);font-weight:650;margin:4px 0 6px}
+.pagehead em{color:var(--cyan)}
+.pagesub{color:var(--nebula);font-size:14.5px;line-height:1.55;max-width:560px}
+.bigprog{display:flex;align-items:center;gap:20px;background:var(--panel);border:1px solid var(--line);
+  border-radius:20px;padding:22px;margin-top:20px}
+.ring{width:118px;height:118px;border-radius:50%;flex:none;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;background:var(--panel2);
+  border:8px solid var(--cyan);box-shadow:0 0 24px rgba(111,211,231,.3)}
+.ring b{font-family:"JetBrains Mono",monospace;font-size:26px}
+.ring small{color:var(--nebula);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.check{list-style:none;padding:0;margin-top:16px}
+.check li{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:14px 16px;margin-bottom:9px;font-size:14.5px;min-height:52px}
+.check .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex:none;
+  display:flex;align-items:center;justify-content:center;color:#04222b;font-weight:900}
+.check li.done .box{background:var(--cyan);border-color:var(--cyan)}
+.check li.done span{color:var(--nebula);text-decoration:line-through}
+.pos{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);
+  border-radius:16px;padding:16px;margin-top:14px}
+.pos .r{font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:700;color:var(--amber)}
 </style>
 </head>
 <body class="in">
 <div class="preview"><span>Pratinjau mockup:</span>
 <button id="btnOut">Belum login</button><button id="btnIn" class="on">Sudah login</button></div>
+<div class="topbar"><span class="mini">Quest <em>Board</em></span>
+<button class="menubtn" onclick="document.getElementById('menu').classList.add('open')">☰ Menu</button></div>
+<nav class="menu" id="menu">
+<button class="menubtn x" onclick="document.getElementById('menu').classList.remove('open')">✕ Tutup</button>
+<a href="#" onclick="return go('home')">Beranda<small>Hub — ringkasan &amp; pintu</small></a>
+<a href="#" onclick="return go('buruan')">Buruan<small>324 garapan aktif</small></a>
+<a href="#" class="only-in" onclick="return go('daily')">Daily<small>Progres hari ini 68%</small></a>
+<a href="#" class="only-in" onclick="return go('jurnal')">Jurnal<small>R terbuka +1,24R</small></a>
+<a href="#" onclick="return go('home')">make.fun<small>Final terdekat 23:00 WIB</small></a>
+</nav>
+<div class="page act" id="page-home">
 <header class="hero">
 <canvas id="sky"></canvas>
 <div class="hero-in">
@@ -113,10 +164,10 @@ body.in .only-out{display:none!important}
 <button class="btn ghost" onclick="setState('out')">Keluar</button></div>
 <h2>Masuk lewat <span>pintunya</span></h2>
   <section class="doors">
-    <a class="door" href="#"><div class="ic">🎯</div><h3>Buruan</h3><p>Garapan terverifikasi dari sheet Scan Garapan, dibaca langsung.</p><div class="go">324 aktif →</div></a>
-    <a class="door only-in" href="#"><div class="ic">📅</div><h3>Daily</h3><p>Check-in harian, streak, dan progres hari ini.</p><div class="go">68% hari ini →</div></a>
+    <a class="door" href="#" onclick="return go('buruan')"><div class="ic">🎯</div><h3>Buruan</h3><p>Garapan terverifikasi dari sheet Scan Garapan, dibaca langsung.</p><div class="go">324 aktif →</div></a>
+    <a class="door only-in" href="#" onclick="return go('daily')"><div class="ic">📅</div><h3>Daily</h3><p>Check-in harian, streak, dan progres hari ini.</p><div class="go">68% hari ini →</div></a>
     <a class="door" href="#"><div class="ic">🏆</div><h3>make.fun</h3><p>Registri submission dan peringkat live tiap bounty.</p><div class="go">Final 23:00 WIB →</div></a>
-    <a class="door only-in" href="#"><div class="ic">📓</div><h3>Jurnal</h3><p>Posisi asli, R berjalan, dan evaluasi per sumber setup.</p><div class="go">+1,24R terbuka →</div></a>
+    <a class="door only-in" href="#" onclick="return go('jurnal')"><div class="ic">📓</div><h3>Jurnal</h3><p>Posisi asli, R berjalan, dan evaluasi per sumber setup.</p><div class="go">+1,24R terbuka →</div></a>
   </section>
 
   <section class="login-card only-out">
@@ -131,8 +182,41 @@ body.in .only-out{display:none!important}
     <div class="row"><div><h4>GAEA<span class="chip">Buruan</span></h4><p>Social / Points · funding terverifikasi</p></div><div class="val cyan">Daily<br>Low</div></div>
   </section>
 
-  <p class="note">Catatan mockup: lingkaran <b class="cyan">Daily 68%</b> di kanan bawah bisa digeser-geser (coba seret). Lingkaran <b class="amber">R +1,24</b> di bawahnya terpaku, sesuai keputusanmu. Keduanya hanya tampil sesudah login, dan di papan asli bisa ditampilkan/disembunyikan serta diganti temanya dari Pengaturan. Tombol pratinjau di atas mengganti keadaan Belum login / Sudah login.</p>
+  <p class="note">Catatan mockup: lingkaran <b class="cyan">Daily 68%</b> di kanan bawah bisa digeser-geser (coba seret). Lingkaran <b class="amber">R +1,24</b> di bawahnya terpaku, sesuai keputusanmu. Keduanya hanya tampil sesudah login, dan di papan asli bisa ditampilkan/disembunyikan serta diganti temanya dari Pengaturan. Tombol pratinjau di atas mengganti keadaan Belum login / Sudah login. Navigasi TANPA TAB: pindah halaman lewat pintu Beranda atau tombol ☰ Menu (menu layar penuh), tiap halaman penuh dengan layout khasnya — coba buka Buruan, Daily, Jurnal.</p>
 </main>
+</div>
+<section class="page" id="page-buruan"><main>
+<button class="back" onclick="go('home')">← Beranda</button>
+<div class="pagehead">Buruan <em>hari ini</em></div>
+<p class="pagesub">Halaman penuh khusus memindai: daftar padat, filter di atas, satu baris satu garapan.</p>
+<div class="rows" style="margin-top:20px">
+<div class="row"><div><h4>GAEA<span class="chip">Daily</span></h4><p>Ethereum · Social/Points · funding terverifikasi</p></div><div class="val cyan">Low</div></div>
+<div class="row"><div><h4>Polyester<span class="chip">Update</span></h4><p>Reward $BONK terdistribusi</p></div><div class="val">Active</div></div>
+<div class="row"><div><h4>FanPass<span class="chip">Update</span></h4><p>Advent hari ke-6</p></div><div class="val">Active</div></div>
+</div></main></section>
+<section class="page" id="page-daily"><main>
+<button class="back" onclick="go('home')">← Beranda</button>
+<div class="pagehead">Daily <em>68%</em></div>
+<p class="pagesub">Halaman penuh khusus progres: cincin besar jadi tokoh utama, checklist di bawahnya.</p>
+<div class="bigprog"><div class="ring"><b>68%</b><small>Hari ini</small></div>
+<div><h3 style="font-size:18px">Tinggal sedikit lagi, bintangku</h3>
+<p style="color:var(--nebula);font-size:13.5px;line-height:1.55;margin-top:5px">Streak berjalan, reset 07:00 WIB. Lingkaran floating Daily mengikuti kamu saat halaman ini di-scroll.</p></div></div>
+<ul class="check">
+<li class="done"><span class="box">✓</span><span>Check-in GAEA</span></li>
+<li class="done"><span class="box">✓</span><span>Daily word MPC</span></li>
+<li><span class="box"></span><span>Claim faucet testnet</span></li>
+<li><span class="box"></span><span>Scan garapan malam</span></li>
+</ul></main></section>
+<section class="page" id="page-jurnal"><main>
+<button class="back" onclick="go('home')">← Beranda</button>
+<div class="pagehead">Jurnal <em>+1,24R</em></div>
+<p class="pagesub">Halaman penuh khusus posisi: R terbuka menonjol, evaluasi per sumber setup di bawahnya.</p>
+<div class="pos"><div class="r">+1,24R</div>
+<p style="color:var(--nebula);font-size:13.5px;margin-top:4px">Posisi terbuka · sumber setup tercatat · SL awal mengunci 1R</p></div>
+<div class="rows" style="margin-top:16px">
+<div class="row"><div><h4>Expectancy per sumber</h4><p>Luna / Clea / Yuukio / manual</p></div><div class="val cyan">Rabu</div></div>
+<div class="row"><div><h4>Kurva R kumulatif</h4><p>Bagian evaluasi jurnal</p></div><div class="val cyan">Rabu</div></div>
+</div></main></section>
 
 <div class="float only-in" id="floatDaily" title="Floating Daily — bisa digeser"><b>68%</b><small>Daily</small></div>
 <div class="float only-in" id="floatR" title="Floating Jurnal — terpaku"><b class="amber">+1,24R</b><small>Jurnal</small></div>
@@ -164,6 +248,10 @@ document.getElementById('btnIn').classList.toggle('on',st==='in');
 document.getElementById('btnOut').classList.toggle('on',st==='out');}
 document.getElementById('btnIn').onclick=()=>setState('in');
 document.getElementById('btnOut').onclick=()=>setState('out');
+
+// navigasi halaman penuh tanpa tab
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('act',p.id==='page-'+id));
+document.getElementById('menu').classList.remove('open');scrollTo({top:0});return false;}
 </script>
 </body>
 </html>
