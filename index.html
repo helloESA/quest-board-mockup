@@ -123,6 +123,23 @@ body.in .only-out{display:none!important}
 .pos{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);
   border-radius:16px;padding:16px;margin-top:14px}
 .pos .r{font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:700;color:var(--amber)}
+
+/* navbar bawah ala mobile + transisi halaman */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;
+  background:rgba(6,10,18,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.bottomnav button{flex:1;background:none;border:0;color:var(--nebula);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;min-height:52px;
+  font:600 10.5px "Instrument Sans",sans-serif;border-radius:12px}
+.bottomnav button .nic{font-size:19px;line-height:1}
+.bottomnav button.act{color:var(--cyan)}
+.bottomnav button.act .nic{filter:drop-shadow(0 0 8px rgba(111,211,231,.8))}
+.page.act{animation:pageIn .32s cubic-bezier(.22,.9,.3,1)}
+@keyframes pageIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.page.act{animation:none}}
+#floatR{bottom:92px}
+#floatDaily{bottom:172px}
+main{padding-bottom:150px}
 </style>
 </head>
 <body class="in">
@@ -182,7 +199,7 @@ body.in .only-out{display:none!important}
     <div class="row"><div><h4>GAEA<span class="chip">Buruan</span></h4><p>Social / Points · funding terverifikasi</p></div><div class="val cyan">Daily<br>Low</div></div>
   </section>
 
-  <p class="note">Catatan mockup: lingkaran <b class="cyan">Daily 68%</b> di kanan bawah bisa digeser-geser (coba seret). Lingkaran <b class="amber">R +1,24</b> di bawahnya terpaku, sesuai keputusanmu. Keduanya hanya tampil sesudah login, dan di papan asli bisa ditampilkan/disembunyikan serta diganti temanya dari Pengaturan. Tombol pratinjau di atas mengganti keadaan Belum login / Sudah login. Navigasi TANPA TAB: pindah halaman lewat pintu Beranda atau tombol ☰ Menu (menu layar penuh), tiap halaman penuh dengan layout khasnya — coba buka Buruan, Daily, Jurnal.</p>
+  <p class="note">Catatan mockup: lingkaran <b class="cyan">Daily 68%</b> di kanan bawah bisa digeser-geser (coba seret). Lingkaran <b class="amber">R +1,24</b> di bawahnya terpaku, sesuai keputusanmu. Keduanya hanya tampil sesudah login, dan di papan asli bisa ditampilkan/disembunyikan serta diganti temanya dari Pengaturan. Tombol pratinjau di atas mengganti keadaan Belum login / Sudah login. Navigasi ala mobile: navbar bawah tetap, transisi halaman bergeser, Beranda adalah ringkasannya — tiap halaman penuh dengan layout khasnya. Menu layar penuh ☰ tetap ada sebagai jalan lain.</p>
 </main>
 </div>
 <section class="page" id="page-buruan"><main>
@@ -218,6 +235,14 @@ body.in .only-out{display:none!important}
 <div class="row"><div><h4>Kurva R kumulatif</h4><p>Bagian evaluasi jurnal</p></div><div class="val cyan">Rabu</div></div>
 </div></main></section>
 
+<nav class="bottomnav" id="bottomnav">
+<button data-p="home" class="act" onclick="go('home')"><span class="nic">🏠</span>Beranda</button>
+<button data-p="buruan" onclick="go('buruan')"><span class="nic">🎯</span>Buruan</button>
+<button data-p="daily" class="only-in" onclick="go('daily')"><span class="nic">📅</span>Daily</button>
+<button data-p="jurnal" class="only-in" onclick="go('jurnal')"><span class="nic">📓</span>Jurnal</button>
+<button data-p="home" onclick="go('home')"><span class="nic">🏆</span>make.fun</button>
+<button class="only-out" onclick="setState('in')"><span class="nic">🔐</span>Masuk</button>
+</nav>
 <div class="float only-in" id="floatDaily" title="Floating Daily — bisa digeser"><b>68%</b><small>Daily</small></div>
 <div class="float only-in" id="floatR" title="Floating Jurnal — terpaku"><b class="amber">+1,24R</b><small>Jurnal</small></div>
 
@@ -251,7 +276,7 @@ document.getElementById('btnOut').onclick=()=>setState('out');
 
 // navigasi halaman penuh tanpa tab
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('act',p.id==='page-'+id));
-document.getElementById('menu').classList.remove('open');scrollTo({top:0});return false;}
+document.getElementById('menu').classList.remove('open');document.querySelectorAll('#bottomnav button').forEach(b=>b.classList.toggle('act',b.dataset.p===id));scrollTo({top:0});return false;}
 </script>
 </body>
 </html>
