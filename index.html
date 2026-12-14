@@ -169,6 +169,20 @@ main{padding-bottom:150px}
   background:var(--chipbg);border:1px solid var(--line);font-size:13.5px;line-height:1.5}
 .notif .nic{font-size:18px;flex:none}
 .notif b{color:var(--cyan)}
+
+/* pusat notifikasi berkategori */
+.notifpanel{position:fixed;inset:0;z-index:45;display:none;padding:64px 18px 90px;overflow:auto;
+  background:radial-gradient(110% 80% at 85% -10%,var(--hero1) 0%,var(--ink) 62%)}
+.notifpanel.open{display:block;animation:pageIn .3s cubic-bezier(.22,.9,.3,1)}
+.notifpanel .inner{max-width:640px;margin:0 auto}
+.notifpanel h2{font-family:Fraunces,serif;font-size:32px;margin:0 0 4px}
+.notifpanel .sub2{color:var(--nebula);font-size:13.5px;margin-bottom:8px}
+.cat{margin-top:20px}
+.cat h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--nebula);margin-bottom:9px}
+.cat button{display:flex;gap:11px;width:100%;text-align:left;align-items:flex-start;cursor:pointer;
+  background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px 15px;
+  color:var(--star);font:400 13.5px/1.5 "Instrument Sans",sans-serif;margin-bottom:8px;min-height:52px}
+.cat button b{color:var(--cyan)}
 </style>
 </head>
 <body class="in" data-theme="atlas">
@@ -179,7 +193,7 @@ main{padding-bottom:150px}
 <button data-theme-btn="nebula">Nebula</button>
 <button data-theme-btn="emas">Emas Kripto</button>
 <button data-theme-btn="fajar">Fajar</button></div>
-<div class="topbar"><span class="mini">Quest <em>Board</em></span><button class="gear" title="Pengaturan" onclick="go('setting')">⚙️</button>
+<div class="topbar"><span class="mini">Quest <em>Board</em></span><span><button class="gear" title="Notifikasi" onclick="document.getElementById('notifpanel').classList.add('open')">🔔</button> <button class="gear" title="Pengaturan" onclick="go('setting')">⚙️</button></span>
 </div>
 <div class="page act" id="page-home">
 <header class="hero">
@@ -225,7 +239,7 @@ main{padding-bottom:150px}
     <div class="row"><div><h4>GAEA<span class="chip">Buruan</span></h4><p>Social / Points · funding terverifikasi</p></div><div class="val cyan">Daily<br>Low</div></div>
   </section>
 
-  <p class="note">Catatan mockup: lingkaran <b class="cyan">Daily 68%</b> di kanan bawah bisa digeser-geser (coba seret). Lingkaran <b class="amber">R +1,24</b> di bawahnya terpaku, sesuai keputusanmu. Keduanya hanya tampil sesudah login, dan di papan asli bisa ditampilkan/disembunyikan serta diganti temanya dari Pengaturan. Tombol pratinjau di atas mengganti keadaan Belum login / Sudah login. Tema, bahasa, dan opsi tampilan tinggal di Pengaturan (tombol ⚙️ kanan atas) dan sinkron antarperangkat. Notifikasi berjalan di halamannya masing-masing. Navigasi ala mobile: navbar bawah tetap, transisi halaman bergeser, Beranda adalah ringkasannya — tiap halaman penuh dengan layout khasnya.</p>
+  <p class="note">Catatan mockup: lingkaran <b class="cyan">Daily 68%</b> di kanan bawah bisa digeser-geser (coba seret). Lingkaran <b class="amber">R +1,24</b> di bawahnya terpaku, sesuai keputusanmu. Keduanya hanya tampil sesudah login, dan di papan asli bisa ditampilkan/disembunyikan serta diganti temanya dari Pengaturan. Tombol pratinjau di atas mengganti keadaan Belum login / Sudah login. Tema, bahasa, dan opsi tampilan tinggal di Pengaturan (tombol ⚙️ kanan atas) dan sinkron antarperangkat. Notifikasi terkategorisasi per halaman, tinggal di halamannya masing-masing, tapi bisa dipanggil dari mana pun lewat tombol 🔔 — ketuk butirnya melompat ke halaman terkait. Navigasi ala mobile: navbar bawah tetap, transisi halaman bergeser, Beranda adalah ringkasannya — tiap halaman penuh dengan layout khasnya.</p>
 </main>
 </div>
 <section class="page" id="page-buruan"><main>
@@ -279,6 +293,19 @@ main{padding-bottom:150px}
 <div class="seg"><button class="on">Daily tampil</button><button class="on">Jurnal tampil</button><button>Reset posisi Daily</button></div></div>
 <div class="setgroup"><h3>🔔 Notifikasi</h3><p>Notifikasi berjalan di halamannya masing-masing: pengingat di Daily/Garapanku, alert harga di Jurnal, kabar final di make.fun.</p></div>
 </main></section>
+<div class="notifpanel" id="notifpanel"><div class="inner">
+<button class="back" onclick="document.getElementById('notifpanel').classList.remove('open')">✕ Tutup</button>
+<h2>Notifikasi</h2>
+<p class="sub2">Terkategorisasi per halaman — bisa dipanggil dari halaman mana pun, ketuk butirnya untuk melompat ke halamannya.</p>
+<div class="cat"><h3>🎯 Buruan</h3>
+<button onclick="jump('buruan')"><span>🔔</span><span><b>Buruan baru:</b> GAEA masuk sheet pagi ini.</span></button></div>
+<div class="cat only-in"><h3>📅 Daily</h3>
+<button onclick="jump('daily')"><span>⏰</span><span><b>Pengingat:</b> claim faucet testnet belum dikerjakan.</span></button></div>
+<div class="cat only-in"><h3>📓 Jurnal</h3>
+<button onclick="jump('jurnal')"><span>📈</span><span><b>Alert harga:</b> level pantauan tersentuh.</span></button></div>
+<div class="cat"><h3>🏆 make.fun</h3>
+<button onclick="jump('home')"><span>🏁</span><span><b>Final malam ini:</b> EMBERBANNER tutup 23:00 WIB.</span></button></div>
+</div></div>
 <nav class="bottomnav" id="bottomnav">
 <button data-p="home" class="act" onclick="go('home')"><span class="nic">🏠</span>Beranda</button>
 <button data-p="buruan" onclick="go('buruan')"><span class="nic">🎯</span>Buruan</button>
@@ -328,6 +355,8 @@ document.querySelectorAll('[data-theme-btn]').forEach(b=>b.classList.toggle('on'
 try{localStorage.setItem('qb-mockup-theme',t)}catch(e){}}
 document.querySelectorAll('[data-theme-btn]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeBtn));
 try{const t=localStorage.getItem('qb-mockup-theme');if(t)setTheme(t)}catch(e){}
+
+function jump(id){document.getElementById('notifpanel').classList.remove('open');go(id);}
 </script>
 </body>
 </html>
