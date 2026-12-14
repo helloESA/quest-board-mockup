@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quest Board — Mockup Beranda Atlas OLED</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#04070d; --panel:#0a1220; --panel2:#0d1728; --line:#1d2c47;
+  --star:#E9EEF6; --nebula:#8FA3BF; --cyan:#6FD3E7; --amber:#F2B950;
+  --green:#5fd68a; --red:#f2766b;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--star);font-family:"Instrument Sans",system-ui,sans-serif;min-height:100vh}
+.mono{font-family:"JetBrains Mono",monospace}
+.hero{position:relative;overflow:hidden;padding:56px 22px 34px;
+  background:radial-gradient(110% 90% at 82% -20%,#13294d 0%,#081120 48%,var(--ink) 78%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;max-width:880px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--nebula)}
+.brand{font-family:Fraunces,serif;font-weight:650;font-size:clamp(44px,9vw,76px);line-height:1.02;margin:10px 0 6px}
+.brand em{color:var(--cyan);font-style:italic}
+.tagline{color:var(--nebula);font-size:15px;max-width:520px;line-height:1.55}
+.today{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--nebula)}
+.today .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+main{max-width:880px;margin:0 auto;padding:22px 22px 120px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:-6px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{display:block;font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700}
+.kpi small{display:block;margin-top:3px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--nebula)}
+.amber{color:var(--amber)} .cyan{color:var(--cyan)} .green{color:var(--green)}
+h2{font-family:Fraunces,serif;font-weight:600;font-size:24px;margin:34px 0 14px}
+h2 span{color:var(--cyan);font-style:italic}
+.doors{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.door{display:block;text-decoration:none;color:inherit;background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:18px;padding:18px;min-height:118px;transition:border-color .18s,transform .18s}
+.door:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.door .ic{font-size:22px}
+.door h3{font-size:17px;margin:8px 0 4px}
+.door p{color:var(--nebula);font-size:13px;line-height:1.5}
+.door .go{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--cyan)}
+.rows{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row h4{font-size:14.5px}
+.row p{color:var(--nebula);font-size:12.5px;margin-top:2px}
+.row .val{font-family:"JetBrains Mono",monospace;font-size:13.5px;text-align:right;white-space:nowrap}
+.chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;
+  background:rgba(111,211,231,.13);color:var(--cyan);vertical-align:2px;margin-left:6px}
+.bar{height:6px;border-radius:99px;background:#16233a;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;width:68%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--amber))}
+.note{margin-top:26px;color:var(--nebula);font-size:12.5px;line-height:1.6;border:1px dashed var(--line);border-radius:14px;padding:13px 15px}
+.float{position:fixed;z-index:20;width:68px;height:68px;border-radius:50%;background:var(--panel);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;touch-action:none}
+.float b{font-family:"JetBrains Mono",monospace;font-size:16px;line-height:1.05}
+.float small{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--nebula)}
+#floatDaily{right:18px;bottom:96px;border:2px solid var(--cyan);box-shadow:0 0 20px rgba(111,211,231,.35);cursor:grab}
+#floatDaily:active{cursor:grabbing}
+#floatR{right:18px;bottom:18px;border:2px solid var(--amber);box-shadow:0 0 20px rgba(242,185,80,.3)}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.doors{grid-template-columns:1fr}.hero{padding-top:42px}}
+@media(prefers-reduced-motion:reduce){.door{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+<canvas id="sky"></canvas>
+<div class="hero-in">
+  <div class="eyebrow">Mockup · Beranda dedicated · Atlas OLED</div>
+  <div class="brand">Quest <em>Board</em></div>
+  <p class="tagline">Papan buruan, daily, dan jurnal trading dalam satu langit. Ini halaman contoh buat menilai arah desain — data di bawah data contoh.</p>
+  <div class="today"><span class="dot"></span><span id="clock" class="mono">—</span><span>· jendela steril 23:50–23:58 WIB</span></div>
+</div>
+</header>
+<main>
+  <section class="kpis">
+    <div class="kpi"><b>68%</b><small>Daily hari ini</small></div>
+    <div class="kpi"><b class="amber">+1,24R</b><small>R terbuka</small></div>
+    <div class="kpi"><b>324</b><small>Buruan aktif</small></div>
+    <div class="kpi"><b class="cyan">23:00</b><small>Final terdekat</small></div>
+  </section>
+
+  <h2>Masuk lewat <span>pintunya</span></h2>
+  <section class="doors">
+    <a class="door" href="#"><div class="ic">🎯</div><h3>Buruan</h3><p>Garapan terverifikasi dari sheet Scan Garapan, dibaca langsung.</p><div class="go">324 aktif →</div></a>
+    <a class="door" href="#"><div class="ic">📅</div><h3>Daily</h3><p>Check-in harian, streak, dan progres hari ini.</p><div class="go">68% hari ini →</div></a>
+    <a class="door" href="#"><div class="ic">🏆</div><h3>make.fun</h3><p>Registri submission dan peringkat live tiap bounty.</p><div class="go">Final 23:00 WIB →</div></a>
+    <a class="door" href="#"><div class="ic">📓</div><h3>Jurnal</h3><p>Posisi asli, R berjalan, dan evaluasi per sumber setup.</p><div class="go">+1,24R terbuka →</div></a>
+  </section>
+
+  <h2>Sekilas <span>hari ini</span></h2>
+  <section class="rows">
+    <div class="row"><div style="flex:1"><h4>Daily<span class="chip">68%</span></h4><p>Progres check-in hari ini</p><div class="bar"><i></i></div></div><div class="val">reset<br>07:00</div></div>
+    <div class="row"><div><h4>EMBERBANNER<span class="chip">make.fun</span></h4><p>Tactics · final malam ini</p></div><div class="val amber">#883 / 8.363<br>23:00 WIB</div></div>
+    <div class="row"><div><h4>GAEA<span class="chip">Buruan</span></h4><p>Social / Points · funding terverifikasi</p></div><div class="val cyan">Daily<br>Low</div></div>
+  </section>
+
+  <p class="note">Catatan mockup: lingkaran <b class="cyan">Daily 68%</b> di kanan bawah bisa digeser-geser (coba seret). Lingkaran <b class="amber">R +1,24</b> di bawahnya terpaku, sesuai keputusanmu. Di papan asli keduanya bisa ditampilkan/disembunyikan dan diganti temanya dari Pengaturan. Bagian privat (Daily/Jurnal) tetap di balik login.</p>
+</main>
+
+<div class="float" id="floatDaily" title="Floating Daily — bisa digeser"><b>68%</b><small>Daily</small></div>
+<div class="float" id="floatR" title="Floating Jurnal — terpaku"><b class="amber">+1,24R</b><small>Jurnal</small></div>
+
+<script>
+// bintang hero
+const c=document.getElementById('sky'),x=c.getContext('2d');
+function sky(){c.width=c.offsetWidth;c.height=c.offsetHeight;x.clearRect(0,0,c.width,c.height);
+for(let i=0;i<110;i++){const r=Math.random()*1.4+.4;x.beginPath();
+x.arc(Math.random()*c.width,Math.random()*c.height,r,0,7);
+x.fillStyle=Math.random()<.08?'#F2B950':'rgba(233,238,246,'+(0.35+Math.random()*.65)+')';x.fill();}}
+sky();addEventListener('resize',sky);
+// jam WIB
+function tick(){document.getElementById('clock').textContent=
+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' WIB';}
+tick();setInterval(tick,1000);
+// floating Daily bisa digeser
+const f=document.getElementById('floatDaily');let drag=null;
+f.addEventListener('pointerdown',e=>{drag={dx:e.clientX-f.offsetLeft,dy:e.clientY-f.offsetTop};f.setPointerCapture(e.pointerId);});
+f.addEventListener('pointermove',e=>{if(!drag)return;
+f.style.left=Math.max(4,Math.min(innerWidth-f.offsetWidth-4,e.clientX-drag.dx))+'px';
+f.style.top=Math.max(4,Math.min(innerHeight-f.offsetHeight-4,e.clientY-drag.dy))+'px';
+f.style.right='auto';f.style.bottom='auto';});
+f.addEventListener('pointerup',()=>drag=null);
+</script>
+</body>
+</html>
