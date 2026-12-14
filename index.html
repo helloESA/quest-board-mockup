@@ -61,46 +61,81 @@ h2 span{color:var(--cyan);font-style:italic}
 #floatR{right:18px;bottom:18px;border:2px solid var(--amber);box-shadow:0 0 20px rgba(242,185,80,.3)}
 @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.doors{grid-template-columns:1fr}.hero{padding-top:42px}}
 @media(prefers-reduced-motion:reduce){.door{transition:none}}
+
+/* pratinjau dua keadaan login */
+.preview{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;
+  background:rgba(4,7,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:10px 16px;font-size:12.5px;color:var(--nebula)}
+.preview b{color:var(--star)}
+.preview button{border:1px solid var(--line);background:var(--panel);color:var(--star);
+  border-radius:999px;padding:7px 14px;font:600 12.5px "Instrument Sans",sans-serif;cursor:pointer;min-height:36px}
+.preview button.on{background:var(--cyan);color:#04222b;border-color:transparent}
+body.out .only-in{display:none!important}
+body.in .only-out{display:none!important}
+.login-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:18px;padding:20px;margin-top:12px}
+.login-card h3{font-family:Fraunces,serif;font-size:21px;font-weight:600}
+.login-card p{color:var(--nebula);font-size:13.5px;line-height:1.55;margin:6px 0 14px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 22px;min-height:46px;
+  background:var(--cyan);color:#04222b;font:700 14px "Instrument Sans",sans-serif;cursor:pointer;
+  box-shadow:0 0 18px rgba(111,211,231,.3)}
+.btn.ghost{background:transparent;color:var(--nebula);border:1px solid var(--line);box-shadow:none}
+.salam{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-size:13.5px}
+.salam .who b{color:var(--amber)}
 </style>
 </head>
-<body>
+<body class="in">
+<div class="preview"><span>Pratinjau mockup:</span>
+<button id="btnOut">Belum login</button><button id="btnIn" class="on">Sudah login</button></div>
 <header class="hero">
 <canvas id="sky"></canvas>
 <div class="hero-in">
   <div class="eyebrow">Mockup · Beranda dedicated · Atlas OLED</div>
   <div class="brand">Quest <em>Board</em></div>
   <p class="tagline">Papan buruan, daily, dan jurnal trading dalam satu langit. Ini halaman contoh buat menilai arah desain — data di bawah data contoh.</p>
-  <div class="today"><span class="dot"></span><span id="clock" class="mono">—</span><span>· jendela steril 23:50–23:58 WIB</span></div>
+  <div class="only-out" style="margin-top:22px"><button class="btn" onclick="setState('in')">Masuk</button>
+<span style="color:var(--nebula);font-size:13px;margin-left:10px">Daily &amp; Jurnal ada di balik gerbang login</span></div>
+<div class="today"><span class="dot"></span><span id="clock" class="mono">—</span><span>· jendela steril 23:50–23:58 WIB</span></div>
 </div>
 </header>
 <main>
   <section class="kpis">
-    <div class="kpi"><b>68%</b><small>Daily hari ini</small></div>
-    <div class="kpi"><b class="amber">+1,24R</b><small>R terbuka</small></div>
+    <div class="kpi only-in"><b>68%</b><small>Daily hari ini</small></div>
+    <div class="kpi only-in"><b class="amber">+1,24R</b><small>R terbuka</small></div>
+    <div class="kpi only-out"><b class="cyan">12</b><small>Bounty baru</small></div>
+    <div class="kpi only-out"><b>9</b><small>Submission berjalan</small></div>
     <div class="kpi"><b>324</b><small>Buruan aktif</small></div>
     <div class="kpi"><b class="cyan">23:00</b><small>Final terdekat</small></div>
   </section>
 
-  <h2>Masuk lewat <span>pintunya</span></h2>
+  <div class="salam only-in"><span class="who">Selamat sore, <b>bintangku</b> — Daily 68%, satu posisi terbuka.</span>
+<button class="btn ghost" onclick="setState('out')">Keluar</button></div>
+<h2>Masuk lewat <span>pintunya</span></h2>
   <section class="doors">
     <a class="door" href="#"><div class="ic">🎯</div><h3>Buruan</h3><p>Garapan terverifikasi dari sheet Scan Garapan, dibaca langsung.</p><div class="go">324 aktif →</div></a>
-    <a class="door" href="#"><div class="ic">📅</div><h3>Daily</h3><p>Check-in harian, streak, dan progres hari ini.</p><div class="go">68% hari ini →</div></a>
+    <a class="door only-in" href="#"><div class="ic">📅</div><h3>Daily</h3><p>Check-in harian, streak, dan progres hari ini.</p><div class="go">68% hari ini →</div></a>
     <a class="door" href="#"><div class="ic">🏆</div><h3>make.fun</h3><p>Registri submission dan peringkat live tiap bounty.</p><div class="go">Final 23:00 WIB →</div></a>
-    <a class="door" href="#"><div class="ic">📓</div><h3>Jurnal</h3><p>Posisi asli, R berjalan, dan evaluasi per sumber setup.</p><div class="go">+1,24R terbuka →</div></a>
+    <a class="door only-in" href="#"><div class="ic">📓</div><h3>Jurnal</h3><p>Posisi asli, R berjalan, dan evaluasi per sumber setup.</p><div class="go">+1,24R terbuka →</div></a>
   </section>
 
-  <h2>Sekilas <span>hari ini</span></h2>
+  <section class="login-card only-out">
+<h3>Ruang pribadimu ada di balik gerbang</h3>
+<p>Daily, Garapanku, dan Jurnal trading hanya tampil sesudah login — kata sandi + TOTP. Pengunjung publik cukup melihat Buruan dan registri make.fun.</p>
+<button class="btn" onclick="setState('in')">Masuk</button>
+</section>
+<h2>Sekilas <span>hari ini</span></h2>
   <section class="rows">
-    <div class="row"><div style="flex:1"><h4>Daily<span class="chip">68%</span></h4><p>Progres check-in hari ini</p><div class="bar"><i></i></div></div><div class="val">reset<br>07:00</div></div>
+    <div class="row only-in"><div style="flex:1"><h4>Daily<span class="chip">68%</span></h4><p>Progres check-in hari ini</p><div class="bar"><i></i></div></div><div class="val">reset<br>07:00</div></div>
     <div class="row"><div><h4>EMBERBANNER<span class="chip">make.fun</span></h4><p>Tactics · final malam ini</p></div><div class="val amber">#883 / 8.363<br>23:00 WIB</div></div>
     <div class="row"><div><h4>GAEA<span class="chip">Buruan</span></h4><p>Social / Points · funding terverifikasi</p></div><div class="val cyan">Daily<br>Low</div></div>
   </section>
 
-  <p class="note">Catatan mockup: lingkaran <b class="cyan">Daily 68%</b> di kanan bawah bisa digeser-geser (coba seret). Lingkaran <b class="amber">R +1,24</b> di bawahnya terpaku, sesuai keputusanmu. Di papan asli keduanya bisa ditampilkan/disembunyikan dan diganti temanya dari Pengaturan. Bagian privat (Daily/Jurnal) tetap di balik login.</p>
+  <p class="note">Catatan mockup: lingkaran <b class="cyan">Daily 68%</b> di kanan bawah bisa digeser-geser (coba seret). Lingkaran <b class="amber">R +1,24</b> di bawahnya terpaku, sesuai keputusanmu. Keduanya hanya tampil sesudah login, dan di papan asli bisa ditampilkan/disembunyikan serta diganti temanya dari Pengaturan. Tombol pratinjau di atas mengganti keadaan Belum login / Sudah login.</p>
 </main>
 
-<div class="float" id="floatDaily" title="Floating Daily — bisa digeser"><b>68%</b><small>Daily</small></div>
-<div class="float" id="floatR" title="Floating Jurnal — terpaku"><b class="amber">+1,24R</b><small>Jurnal</small></div>
+<div class="float only-in" id="floatDaily" title="Floating Daily — bisa digeser"><b>68%</b><small>Daily</small></div>
+<div class="float only-in" id="floatR" title="Floating Jurnal — terpaku"><b class="amber">+1,24R</b><small>Jurnal</small></div>
 
 <script>
 // bintang hero
@@ -122,6 +157,13 @@ f.style.left=Math.max(4,Math.min(innerWidth-f.offsetWidth-4,e.clientX-drag.dx))+
 f.style.top=Math.max(4,Math.min(innerHeight-f.offsetHeight-4,e.clientY-drag.dy))+'px';
 f.style.right='auto';f.style.bottom='auto';});
 f.addEventListener('pointerup',()=>drag=null);
+
+// pratinjau dua keadaan login
+function setState(st){document.body.className=st;
+document.getElementById('btnIn').classList.toggle('on',st==='in');
+document.getElementById('btnOut').classList.toggle('on',st==='out');}
+document.getElementById('btnIn').onclick=()=>setState('in');
+document.getElementById('btnOut').onclick=()=>setState('out');
 </script>
 </body>
 </html>
