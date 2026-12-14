@@ -154,6 +154,21 @@ body.in .only-out{display:none!important}
 #floatR{bottom:92px}
 #floatDaily{bottom:172px}
 main{padding-bottom:150px}
+
+/* pengaturan + notifikasi per halaman */
+.gear{border:1px solid var(--line);background:var(--panel);color:var(--star);border-radius:999px;
+  width:42px;height:42px;font-size:18px;cursor:pointer}
+.setgroup{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.setgroup h3{font-size:15px;margin-bottom:4px}
+.setgroup p{color:var(--nebula);font-size:12.5px;line-height:1.5}
+.seg{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--panel2);color:var(--star);border-radius:999px;
+  padding:9px 15px;min-height:40px;font:600 13px "Instrument Sans",sans-serif;cursor:pointer}
+.seg button.on{background:var(--cyan);color:#04222b;border-color:transparent}
+.notif{display:flex;gap:11px;align-items:flex-start;border-radius:16px;padding:13px 15px;margin-top:16px;
+  background:var(--chipbg);border:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.notif .nic{font-size:18px;flex:none}
+.notif b{color:var(--cyan)}
 </style>
 </head>
 <body class="in" data-theme="atlas">
@@ -164,7 +179,7 @@ main{padding-bottom:150px}
 <button data-theme-btn="nebula">Nebula</button>
 <button data-theme-btn="emas">Emas Kripto</button>
 <button data-theme-btn="fajar">Fajar</button></div>
-<div class="topbar"><span class="mini">Quest <em>Board</em></span>
+<div class="topbar"><span class="mini">Quest <em>Board</em></span><button class="gear" title="Pengaturan" onclick="go('setting')">⚙️</button>
 </div>
 <div class="page act" id="page-home">
 <header class="hero">
@@ -210,14 +225,15 @@ main{padding-bottom:150px}
     <div class="row"><div><h4>GAEA<span class="chip">Buruan</span></h4><p>Social / Points · funding terverifikasi</p></div><div class="val cyan">Daily<br>Low</div></div>
   </section>
 
-  <p class="note">Catatan mockup: lingkaran <b class="cyan">Daily 68%</b> di kanan bawah bisa digeser-geser (coba seret). Lingkaran <b class="amber">R +1,24</b> di bawahnya terpaku, sesuai keputusanmu. Keduanya hanya tampil sesudah login, dan di papan asli bisa ditampilkan/disembunyikan serta diganti temanya dari Pengaturan. Tombol pratinjau di atas mengganti keadaan Belum login / Sudah login. Tema bisa diganti dari bilah pratinjau di atas (Atlas OLED / Nebula / Emas Kripto / Fajar) — di papan asli pilihan ini tinggal di Pengaturan dan sinkron antarperangkat. Navigasi ala mobile: navbar bawah tetap, transisi halaman bergeser, Beranda adalah ringkasannya — tiap halaman penuh dengan layout khasnya.</p>
+  <p class="note">Catatan mockup: lingkaran <b class="cyan">Daily 68%</b> di kanan bawah bisa digeser-geser (coba seret). Lingkaran <b class="amber">R +1,24</b> di bawahnya terpaku, sesuai keputusanmu. Keduanya hanya tampil sesudah login, dan di papan asli bisa ditampilkan/disembunyikan serta diganti temanya dari Pengaturan. Tombol pratinjau di atas mengganti keadaan Belum login / Sudah login. Tema, bahasa, dan opsi tampilan tinggal di Pengaturan (tombol ⚙️ kanan atas) dan sinkron antarperangkat. Notifikasi berjalan di halamannya masing-masing. Navigasi ala mobile: navbar bawah tetap, transisi halaman bergeser, Beranda adalah ringkasannya — tiap halaman penuh dengan layout khasnya.</p>
 </main>
 </div>
 <section class="page" id="page-buruan"><main>
 <button class="back" onclick="go('home')">← Beranda</button>
 <div class="pagehead">Buruan <em>hari ini</em></div>
 <p class="pagesub">Halaman penuh khusus memindai: daftar padat, filter di atas, satu baris satu garapan.</p>
-<div class="rows" style="margin-top:20px">
+<div class="notif"><span class="nic">🔔</span><span><b>Buruan baru:</b> GAEA masuk sheet pagi ini — notifikasi ini tinggal di halaman Buruan.</span></div>
+<div class="rows" style="margin-top:16px">
 <div class="row"><div><h4>GAEA<span class="chip">Daily</span></h4><p>Ethereum · Social/Points · funding terverifikasi</p></div><div class="val cyan">Low</div></div>
 <div class="row"><div><h4>Polyester<span class="chip">Update</span></h4><p>Reward $BONK terdistribusi</p></div><div class="val">Active</div></div>
 <div class="row"><div><h4>FanPass<span class="chip">Update</span></h4><p>Advent hari ke-6</p></div><div class="val">Active</div></div>
@@ -229,6 +245,7 @@ main{padding-bottom:150px}
 <div class="bigprog"><div class="ring"><b>68%</b><small>Hari ini</small></div>
 <div><h3 style="font-size:18px">Tinggal sedikit lagi, bintangku</h3>
 <p style="color:var(--nebula);font-size:13.5px;line-height:1.55;margin-top:5px">Streak berjalan, reset 07:00 WIB. Lingkaran floating Daily mengikuti kamu saat halaman ini di-scroll.</p></div></div>
+<div class="notif"><span class="nic">⏰</span><span><b>Pengingat Daily:</b> claim faucet testnet belum dikerjakan — pengingat tinggal di halaman Daily.</span></div>
 <ul class="check">
 <li class="done"><span class="box">✓</span><span>Check-in GAEA</span></li>
 <li class="done"><span class="box">✓</span><span>Daily word MPC</span></li>
@@ -239,6 +256,7 @@ main{padding-bottom:150px}
 <button class="back" onclick="go('home')">← Beranda</button>
 <div class="pagehead">Jurnal <em>+1,24R</em></div>
 <p class="pagesub">Halaman penuh khusus posisi: R terbuka menonjol, evaluasi per sumber setup di bawahnya.</p>
+<div class="notif"><span class="nic">📈</span><span><b>Alert harga:</b> level pantauan tersentuh — alert tinggal di halaman Jurnal.</span></div>
 <div class="pos"><div class="r">+1,24R</div>
 <p style="color:var(--nebula);font-size:13.5px;margin-top:4px">Posisi terbuka · sumber setup tercatat · SL awal mengunci 1R</p></div>
 <div class="rows" style="margin-top:16px">
@@ -246,6 +264,21 @@ main{padding-bottom:150px}
 <div class="row"><div><h4>Kurva R kumulatif</h4><p>Bagian evaluasi jurnal</p></div><div class="val cyan">Rabu</div></div>
 </div></main></section>
 
+<section class="page" id="page-setting"><main>
+<button class="back" onclick="go('home')">← Beranda</button>
+<div class="pagehead">Pengaturan</div>
+<p class="pagesub">Semua konsep bisa dikustomisasi di sini — bahasa, tampilan, tema, floating. Pilihan sinkron antarperangkat.</p>
+<div class="setgroup"><h3>🌐 Bahasa</h3><p>Pilihan bahasa pindah ke sini, tidak lagi toggle di header.</p>
+<div class="seg"><button class="on">Bahasa Indonesia</button><button>English</button></div></div>
+<div class="setgroup"><h3>🎨 Tampilan</h3><p>Opsi tampilan juga pindah ke sini.</p>
+<div class="seg"><button class="on">Grid</button><button>Daftar</button><button>Padat</button></div>
+<div class="seg"><button class="on">Navbar bawah</button><button>Transisi bergeser</button><button>Tanpa transisi</button></div></div>
+<div class="setgroup"><h3>🌌 Tema</h3><p>Atlas OLED bawaan; sisanya opsi selera.</p>
+<div class="seg"><button data-theme-btn="atlas" class="on">Atlas OLED</button><button data-theme-btn="nebula">Nebula</button><button data-theme-btn="emas">Emas Kripto</button><button data-theme-btn="fajar">Fajar</button></div></div>
+<div class="setgroup"><h3>⭕ Floating status</h3><p>Daily bisa digeser, Jurnal terpaku di atas navbar.</p>
+<div class="seg"><button class="on">Daily tampil</button><button class="on">Jurnal tampil</button><button>Reset posisi Daily</button></div></div>
+<div class="setgroup"><h3>🔔 Notifikasi</h3><p>Notifikasi berjalan di halamannya masing-masing: pengingat di Daily/Garapanku, alert harga di Jurnal, kabar final di make.fun.</p></div>
+</main></section>
 <nav class="bottomnav" id="bottomnav">
 <button data-p="home" class="act" onclick="go('home')"><span class="nic">🏠</span>Beranda</button>
 <button data-p="buruan" onclick="go('buruan')"><span class="nic">🎯</span>Buruan</button>
