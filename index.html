@@ -146,15 +146,7 @@ main{padding-bottom:150px}
 <div class="preview"><span>Pratinjau mockup:</span>
 <button id="btnOut">Belum login</button><button id="btnIn" class="on">Sudah login</button></div>
 <div class="topbar"><span class="mini">Quest <em>Board</em></span>
-<button class="menubtn" onclick="document.getElementById('menu').classList.add('open')">☰ Menu</button></div>
-<nav class="menu" id="menu">
-<button class="menubtn x" onclick="document.getElementById('menu').classList.remove('open')">✕ Tutup</button>
-<a href="#" onclick="return go('home')">Beranda<small>Hub — ringkasan &amp; pintu</small></a>
-<a href="#" onclick="return go('buruan')">Buruan<small>324 garapan aktif</small></a>
-<a href="#" class="only-in" onclick="return go('daily')">Daily<small>Progres hari ini 68%</small></a>
-<a href="#" class="only-in" onclick="return go('jurnal')">Jurnal<small>R terbuka +1,24R</small></a>
-<a href="#" onclick="return go('home')">make.fun<small>Final terdekat 23:00 WIB</small></a>
-</nav>
+</div>
 <div class="page act" id="page-home">
 <header class="hero">
 <canvas id="sky"></canvas>
@@ -199,7 +191,7 @@ main{padding-bottom:150px}
     <div class="row"><div><h4>GAEA<span class="chip">Buruan</span></h4><p>Social / Points · funding terverifikasi</p></div><div class="val cyan">Daily<br>Low</div></div>
   </section>
 
-  <p class="note">Catatan mockup: lingkaran <b class="cyan">Daily 68%</b> di kanan bawah bisa digeser-geser (coba seret). Lingkaran <b class="amber">R +1,24</b> di bawahnya terpaku, sesuai keputusanmu. Keduanya hanya tampil sesudah login, dan di papan asli bisa ditampilkan/disembunyikan serta diganti temanya dari Pengaturan. Tombol pratinjau di atas mengganti keadaan Belum login / Sudah login. Navigasi ala mobile: navbar bawah tetap, transisi halaman bergeser, Beranda adalah ringkasannya — tiap halaman penuh dengan layout khasnya. Menu layar penuh ☰ tetap ada sebagai jalan lain.</p>
+  <p class="note">Catatan mockup: lingkaran <b class="cyan">Daily 68%</b> di kanan bawah bisa digeser-geser (coba seret). Lingkaran <b class="amber">R +1,24</b> di bawahnya terpaku, sesuai keputusanmu. Keduanya hanya tampil sesudah login, dan di papan asli bisa ditampilkan/disembunyikan serta diganti temanya dari Pengaturan. Tombol pratinjau di atas mengganti keadaan Belum login / Sudah login. Navigasi ala mobile: navbar bawah tetap, transisi halaman bergeser, Beranda adalah ringkasannya — tiap halaman penuh dengan layout khasnya.</p>
 </main>
 </div>
 <section class="page" id="page-buruan"><main>
@@ -276,7 +268,7 @@ document.getElementById('btnOut').onclick=()=>setState('out');
 
 // navigasi halaman penuh tanpa tab
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('act',p.id==='page-'+id));
-document.getElementById('menu').classList.remove('open');document.querySelectorAll('#bottomnav button').forEach(b=>b.classList.toggle('act',b.dataset.p===id));scrollTo({top:0});return false;}
+document.querySelectorAll('#bottomnav button').forEach(b=>b.classList.toggle('act',b.dataset.p===id));scrollTo({top:0});return false;}
 </script>
 </body>
 </html>
