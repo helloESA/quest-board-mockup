@@ -183,6 +183,18 @@ main{padding-bottom:150px}
   background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px 15px;
   color:var(--star);font:400 13.5px/1.5 "Instrument Sans",sans-serif;margin-bottom:8px;min-height:52px}
 .cat button b{color:var(--cyan)}
+
+/* sub post */
+.subpost{margin:10px 0 4px 14px;padding:10px 13px;border-left:2px solid var(--cyan);
+  background:var(--panel2);border-radius:0 12px 12px 0;font-size:13px;line-height:1.55}
+.subpost .when{color:var(--nebula);font-size:11.5px;margin-top:4px}
+.subpost .src{color:var(--cyan);font-weight:700}
+.addsub{display:flex;gap:8px;margin:12px 0 4px 14px}
+.addsub input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:11px;
+  color:var(--star);padding:11px 13px;font:400 13.5px "Instrument Sans",sans-serif;min-height:44px}
+.addsub button{border:0;border-radius:11px;padding:0 16px;background:var(--cyan);color:#04222b;
+  font:700 13px "Instrument Sans",sans-serif;cursor:pointer;min-height:44px}
+.updchip{cursor:pointer}
 </style>
 </head>
 <body class="in" data-theme="atlas">
@@ -248,10 +260,23 @@ main{padding-bottom:150px}
 <p class="pagesub">Halaman penuh khusus memindai: daftar padat, filter di atas, satu baris satu garapan.</p>
 <div class="notif"><span class="nic">🔔</span><span><b>Buruan baru:</b> GAEA masuk sheet pagi ini — notifikasi ini tinggal di halaman Buruan.</span></div>
 <div class="rows" style="margin-top:16px">
-<div class="row"><div><h4>GAEA<span class="chip">Daily</span></h4><p>Ethereum · Social/Points · funding terverifikasi</p></div><div class="val cyan">Low</div></div>
-<div class="row"><div><h4>Polyester<span class="chip">Update</span></h4><p>Reward $BONK terdistribusi</p></div><div class="val">Active</div></div>
-<div class="row"><div><h4>FanPass<span class="chip">Update</span></h4><p>Advent hari ke-6</p></div><div class="val">Active</div></div>
-</div></main></section>
+<div class="row" style="align-items:flex-start"><div style="flex:1">
+<h4>GAEA<span class="chip">Daily</span><span class="chip updchip" id="gaeaCount">2 update</span></h4>
+<p>Ethereum · Social/Points · funding terverifikasi</p>
+<div id="gaeaSubs">
+<div class="subpost">Snapshot poin Mei 2026 sudah lewat — nilai poin barunya perlu ditimbang hati-hati.<div class="when"><span class="src">Sistem · scan pagi</span> · 14 Des 07:35 WIB</div></div>
+<div class="subpost">Strategic round terverifikasi di ICO Analytics, ±$3,6 jt.<div class="when"><span class="src">Sistem · scan pagi</span> · 14 Des 07:35 WIB</div></div>
+</div>
+<div class="addsub only-in"><input id="gaeaInput" placeholder="Tambah update manual…"><button onclick="addSub()">Kirim</button></div>
+</div><div class="val cyan">Low</div></div>
+<div class="row" style="align-items:flex-start"><div style="flex:1">
+<h4>Polyester<span class="chip">Active</span><span class="chip">1 update</span></h4>
+<p>Perp DEX · reward berjalan</p>
+<div class="subpost">Reward $BONK terdistribusi ke peserta.<div class="when"><span class="src">Sistem · scan pagi</span> · 14 Des 07:35 WIB</div></div>
+</div><div class="val">Active</div></div>
+<div class="row"><div><h4>FanPass<span class="chip">Active</span></h4><p>Advent hari ke-6</p></div><div class="val">Active</div></div>
+</div>
+<p class="note">Sub post: update nempel di kartu induknya, publik. Sistem otomatis memasukkan dari 🔄 UPDATE scan; sesudah login kamu bisa menambah manual — coba tulis di kotak GAEA di atas.</p></main></section>
 <section class="page" id="page-daily"><main>
 <button class="back" onclick="go('home')">← Beranda</button>
 <div class="pagehead">Daily <em>68%</em></div>
@@ -357,6 +382,14 @@ document.querySelectorAll('[data-theme-btn]').forEach(b=>b.onclick=()=>setTheme(
 try{const t=localStorage.getItem('qb-mockup-theme');if(t)setTheme(t)}catch(e){}
 
 function jump(id){document.getElementById('notifpanel').classList.remove('open');go(id);}
+
+// sub post manual (mockup)
+let gaeaN=2;
+function addSub(){const i=document.getElementById('gaeaInput');const v=i.value.trim();if(!v)return;
+const d=document.createElement('div');d.className='subpost';
+d.innerHTML=v.replace(/</g,'&lt;')+'<div class="when"><span class="src">Manual · Esa</span> · baru saja</div>';
+document.getElementById('gaeaSubs').prepend(d);i.value='';
+document.getElementById('gaeaCount').textContent=(++gaeaN)+' update';}
 </script>
 </body>
 </html>
